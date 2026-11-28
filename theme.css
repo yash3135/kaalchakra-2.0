@@ -1,8 +1,8 @@
-#theme-toggle { position: fixed; left: 18px; bottom: 18px; z-index: 90; min-height: 44px; padding: 9px 15px; border: 1px solid #ceaa67; background: #0b1713; color: #f0d59c; font: 600 12px/1.4 'Manrope', Arial, sans-serif; letter-spacing: .04em; cursor: pointer; box-shadow: 0 4px 15px #0006; }
+#theme-toggle { position: fixed; left: 18px; bottom: 18px; z-index: 90; min-height: 44px; padding: 9px 15px; border: 1px solid #ceaa67; background: #0b1713; color: #f0d59c; font: 600 1rem/1.4 'Manrope', Arial, sans-serif; letter-spacing: .04em; cursor: pointer; box-shadow: 0 4px 15px #0006; }
 #theme-toggle:hover { filter: brightness(1.2); }
 #theme-toggle:focus-visible { outline: 2px solid #ceaa67; outline-offset: 3px; }
 html[data-theme="light"] #theme-toggle { background: #fff8e7; color: #36271c; border-color: #8c5e2a; box-shadow: 0 4px 15px #54392733; }
-@media (max-width: 700px) { #theme-toggle { left: 12px; bottom: 12px; font-size: 11px; padding: 8px 12px; } }
+@media (max-width: 700px) { #theme-toggle { left: 12px; bottom: 12px; font-size: 0.875rem; padding: 8px 12px; } }
 
 html[data-theme="dark"] img.stellar-logo { filter: brightness(0) invert(1); }
 html[data-theme="dark"] a:is(:hover, :focus-visible) img.stellar-logo { filter: none; }
@@ -10,25 +10,25 @@ html[data-theme="dark"] a:is(:hover, :focus-visible) img.stellar-logo { filter: 
 /* Shared sponsor tiers and footer readability in both themes. */
 .sponsorship-heading { max-width: 720px; margin-bottom: 52px; }
 .sponsorship-heading h2 { margin-bottom: 18px; }
-.sponsorship-heading > p:last-child { font-size: 21px; }
+.sponsorship-heading > p:last-child { font-size: 1.4375rem; }
 .sponsorship-tiers { display: grid; gap: 34px; }
 .sponsorship-tier-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 14px; }
-.sponsorship-tier-heading h3 { color: #f0d59c; font: 600 14px/1.5 'Manrope', sans-serif; text-transform: uppercase; letter-spacing: .15em; }
-.sponsorship-tier-heading p { color: #c7c2ac; font: 14px/1.5 'Manrope', sans-serif; }
+.sponsorship-tier-heading h3 { color: #f0d59c; font: 600 1rem/1.5 'Manrope', sans-serif; text-transform: uppercase; letter-spacing: .15em; }
+.sponsorship-tier-heading p { color: #c7c2ac; font: 1rem/1.5 'Manrope', sans-serif; }
 .sponsorship-slots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
-.sponsorship-slot { min-width: 0; min-height: 112px; padding: 18px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; text-align: center; color: #e9d2a0; border: 1px dashed #b68f4e99; background: #101d18aa; font: 500 14px/1.5 'Manrope', sans-serif; transition: background .2s, border-color .2s; }
+.sponsorship-slot { min-width: 0; min-height: 112px; padding: 18px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; text-align: center; color: #e9d2a0; border: 1px dashed #b68f4e99; background: #101d18aa; font: 500 1rem/1.5 'Manrope', sans-serif; transition: background .2s, border-color .2s; }
 .sponsorship-slot:hover, .sponsorship-slot:focus-visible { border-color: #f0d59c; background: #c9a15920; }
-.sponsorship-slot small { color: #b5b8a6; font-size: 12px; }
-.sponsorship-contact, .sponsorship-archive { margin-top: 28px; font: 14px/1.6 'Manrope', sans-serif; }
+.sponsorship-slot small { color: #b5b8a6; font-size: 1rem; }
+.sponsorship-contact, .sponsorship-archive { margin-top: 28px; font: 1rem/1.6 'Manrope', sans-serif; }
 .sponsorship-contact a, .sponsorship-archive a { color: #f0d59c; text-decoration: underline; text-underline-offset: 4px; }
 html[data-theme="light"] .sponsorship-tier-heading h3, html[data-theme="light"] .sponsorship-contact a, html[data-theme="light"] .sponsorship-archive a { color: #0f354b; }
 html[data-theme="light"] .sponsorship-tier-heading p, html[data-theme="light"] .sponsorship-slot small { color: #5e4a36; }
 html[data-theme="light"] .sponsorship-slot { color: #36271c; border-color: #87592e99; background: #fff8e7cc; }
 html[data-theme="light"] .sponsorship-slot:hover, html[data-theme="light"] .sponsorship-slot:focus-visible { background: #eadbc0; border-color: #6e2c1b; }
-.footer-bottom, .footer-bottom button { font-size: 14px; line-height: 1.6; }
+.footer-bottom, .footer-bottom button { font-size: 1rem; line-height: 1.6; }
 .footer-bottom span { color: #e5dfca; }
 @media (max-width: 900px) { .sponsorship-slots { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 600px) { .sponsorship-heading { margin-bottom: 36px; } .sponsorship-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sponsorship-slot { min-height: 95px; padding: 12px; font-size: 13px; } .footer-bottom, .footer-bottom button { font-size: 13px; } }
+@media (max-width: 600px) { .sponsorship-heading { margin-bottom: 36px; } .sponsorship-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sponsorship-slot { min-height: 95px; padding: 12px; font-size: 1rem; } .footer-bottom, .footer-bottom button { font-size: 1rem; } }
 
 /* Registration and contact */
 #registration-dialog { width:min(620px,calc(100% - 32px)); max-height:calc(100dvh - 32px); overflow:auto; padding:0; border:1px solid #ceaa67; color:#eee5cf; background:linear-gradient(145deg,#14241f,#08120f); box-shadow:0 25px 80px #000a; }
@@ -37,21 +37,21 @@ html[data-theme="light"] .sponsorship-slot:hover, html[data-theme="light"] .spon
 .registration-dialog-inner h2 { margin-bottom:12px; }
 .registration-close { position:absolute; top:12px; right:16px; border:0; background:none; color:inherit; font-size:32px; cursor:pointer; }
 .registration-options { display:grid; gap:10px; margin:24px 0; }
-.registration-options button { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:16px; border:1px solid #b68f4e77; background:#102019; color:#eee5cf; text-align:left; font:600 14px/1.5 'Manrope',sans-serif; }
-.registration-options small { color:#d4bc87; font-size:11px; }
-.registration-contact { color:#f0d59c; font:14px 'Manrope',sans-serif; text-decoration:underline; }
+.registration-options button { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:16px; border:1px solid #b68f4e77; background:#102019; color:#eee5cf; text-align:left; font:600 1rem/1.5 'Manrope',sans-serif; }
+.registration-options small { color:#d4bc87; font-size:0.875rem; }
+.registration-contact { color:#f0d59c; font:1rem 'Manrope',sans-serif; text-decoration:underline; }
 @keyframes registration-enter { from { opacity:0; transform:translateY(14px) scale(.98); } }
 .contact-section { background:linear-gradient(#06100ee8,#06100edb),url('images/2.0/cinematic/pirate-harbor.webp') center/cover; }
 .contact-grid { display:grid; grid-template-columns:1.2fr 1fr 1fr; gap:16px; }
 .contact-card { padding:26px; border:1px solid #b68f4e66; background:#07130fe8; }
-.contact-card h3 { font-size:20px; margin-bottom:20px; color:#f0d59c; }
+.contact-card h3 { font-size:1.375rem; margin-bottom:20px; color:#f0d59c; }
 .contact-people { display:grid; gap:18px; }
 .contact-people div { display:grid; gap:5px; }
-.contact-card strong,.contact-card a { overflow-wrap:anywhere; font:14px/1.6 'Manrope',sans-serif; }
+.contact-card strong,.contact-card a { overflow-wrap:anywhere; font:1rem/1.6 'Manrope',sans-serif; }
 .contact-card a { color:#d8c18a; }
 .contact-support { display:flex; flex-direction:column; align-items:flex-start; gap:16px; }
 .contact-support h3 { margin:0; }
-.contact-links { display:flex; flex-wrap:wrap; justify-content:center; gap:20px; margin-top:30px; font:14px/1.5 'Manrope',sans-serif; color:#e0c993; }
+.contact-links { display:flex; flex-wrap:wrap; justify-content:center; gap:20px; margin-top:30px; font:1rem/1.5 'Manrope',sans-serif; color:#e0c993; }
 .footer-main .footer-organizers { display:block; text-align:center; line-height:1.7; }
 .sponsor-form-button { margin-top:22px; }
 .sponsor-form-button:disabled { cursor:not-allowed; opacity:.75; }
@@ -59,11 +59,13 @@ html[data-theme="light"] .contact-section { background:linear-gradient(#f4ead5e8
 html[data-theme="light"] .contact-card { background:#fff8e7ed; border-color:#87592e77; }
 html[data-theme="light"] .contact-card h3,html[data-theme="light"] .contact-card strong,html[data-theme="light"] .contact-links { color:#0f354b; }
 html[data-theme="light"] .contact-card a { color:#6e2c1b; }
+.contact-support a.button-gold,
+html[data-theme="light"] .contact-support a.button-gold { color:#18221c; }
 html[data-theme="light"] #registration-dialog { background:linear-gradient(145deg,#fff8e7,#eadbc0); color:#36271c; }
 html[data-theme="light"] .registration-options button { background:#fff8e7; color:#36271c; border-color:#87592e77; }
 html[data-theme="light"] .registration-options small,html[data-theme="light"] .registration-contact { color:#6e2c1b; }
 @media(max-width:900px) { .contact-grid { grid-template-columns:1fr 1fr; } .contact-support { grid-column:1/-1; } }
-@media(max-width:600px) { .contact-grid { grid-template-columns:1fr; } .contact-support { grid-column:auto; } .registration-options button { flex-direction:column; align-items:flex-start; } .footer-main .footer-organizers { font-size:11px; } }
+@media(max-width:600px) { .contact-grid { grid-template-columns:1fr; } .contact-support { grid-column:auto; } .registration-options button { flex-direction:column; align-items:flex-start; } .footer-main .footer-organizers { font-size:0.875rem; } }
 @media(prefers-reduced-motion:reduce) { .registration-dialog-inner { animation:none; } }
 
 /* Keep the Editions chevron next to and vertically centered with its label. */
@@ -71,5 +73,19 @@ html[data-theme="light"] .registration-options small,html[data-theme="light"] .r
 .site-header .edition-menu summary > span { display: inline-block; flex: 0 0 auto; width: 7px; height: 7px; margin: -3px 0 0; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(45deg); font-size: 0; line-height: 0; }
 
 .intro-brand h1 > span { font-size: 1em; vertical-align: baseline; letter-spacing: inherit; }
-.rules-terms { margin-top: 28px; font: 14px/1.7 'Manrope', sans-serif; }
+.intro-brand .emblem-stage { width: clamp(290px, min(34vw, 44svh), 400px); margin-top: 16px; margin-bottom: 24px; }
+.intro-brand .hero-emblem { top: -7.5%; left: -7.5%; width: 115%; height: 115%; }
+.intro-brand .emblem-orbit { width: 100%; border: 1px solid #d7aa5666; background: none; box-shadow: 0 0 24px #e7bc4d12; }
+.intro-brand .watch-reveal { margin-top: 24px; }
+.rules-terms { margin-top: 28px; font: 1rem/1.7 'Manrope', sans-serif; }
 @media (max-width: 700px) { .intro-brand h1 { white-space: normal; font-size: clamp(25px, 6.7vw, 48px); } }
+@media (max-width: 700px) { .intro-brand .emblem-stage { width: clamp(220px, min(76vw, 39svh), 330px); } }
+@media (max-height: 620px) { .intro-brand .emblem-stage { width: clamp(175px, 34svh, 215px); margin-top: 12px; margin-bottom: 16px; } }
+
+/* Give the larger navigation and contact text room on narrower screens. */
+@media (min-width: 1001px) and (max-width: 1400px) {
+  .site-header .brand > span { display: none; }
+  .site-header nav { gap: 12px; }
+}
+.contact-card { min-width: 0; }
+.footer-main > a:last-child { overflow-wrap: anywhere; }

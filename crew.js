@@ -17,6 +17,9 @@
     if (event.key === 'Escape' && menu.classList.contains('is-open')) { closeMenu(); toggle.focus(); }
   });
 
+  const paused = false;
+  document.documentElement.classList.remove('motion-paused');
+  /* Motion pause control preserved for future use.
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const motionButton = document.querySelector('#motion-toggle');
   let paused = reduced.matches;
@@ -33,6 +36,7 @@
     try { localStorage.setItem('kaalchakra-motion', paused ? 'paused' : 'enabled'); } catch {}
   });
   reduced.addEventListener('change', event => { paused = event.matches; reflectMotion(); });
+  */
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => entries.forEach(entry => {
       if (!entry.isIntersecting) return;

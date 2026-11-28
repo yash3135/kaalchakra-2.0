@@ -7,6 +7,9 @@ const segment = (time, from, to) => clamp((time - from) / (to - from));
 const mix = (a, b, p) => a + (b - a) * p;
 const easeOut = p => 1 - (1 - p) ** 3;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const paused = false;
+document.documentElement.classList.remove('motion-paused');
+/* Motion pause control preserved for future use.
 let paused = reduced.matches;
 try { paused ||= localStorage.getItem('kaalchakra-motion') === 'paused'; } catch {}
 document.documentElement.classList.toggle('motion-paused', paused);
@@ -28,6 +31,7 @@ motionButton.addEventListener('click', () => {
   schedule();
 });
 reduced.addEventListener('change', e => { paused = e.matches; reflectMotion(); measure(); schedule(); });
+*/
 
 const menuButton = $('.menu-toggle');
 const navigation = $('#navigation');
@@ -50,13 +54,19 @@ reveal.addEventListener('click', e => { if (e.target === reveal) reveal.close();
 
 const domainTabs = $$('.domain-tab');
 const domainPanels = $$('.domain-panel');
+let domainRotationStep = 0;
 function selectDomain(index, focus = false) {
   domainTabs.forEach((tab, i) => {
     tab.setAttribute('aria-selected', String(i === index)); tab.tabIndex = i === index ? 0 : -1; tab.classList.toggle('active', i === index);
     domainPanels[i].hidden = i !== index;
   });
-  // The wrapper owns positioning; rotate around the artwork's wheel hub.
-  $('.domain-wheel-rotor').style.transform = `rotate(${index * 360 / 7}deg)`;
+  // Accumulate turns so crossing the first category never resets the needle.
+  const count = domainTabs.length;
+  const current = ((domainRotationStep % count) + count) % count;
+  let steps = (index - current + count) % count;
+  if (steps > count / 2) steps -= count;
+  domainRotationStep += steps;
+  $('.domain-wheel-rotor').style.transform = `rotate(${domainRotationStep * 360 / count}deg)`;
   if (focus) domainTabs[index].focus({ preventScroll: true });
 }
 domainTabs.forEach((tab, index) => {
