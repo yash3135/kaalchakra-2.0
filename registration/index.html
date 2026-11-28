@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Registration Demo · Kaalchakra CTF 2.0</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Manrope:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="demo.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+<header>
+  <a href="../">← Kaalchakra CTF 2.0</a>
+  <nav aria-label="Demo views">
+    <a href="#register">Register</a>
+    <a href="#status">Check status</a>
+    <a href="#organizer">Organizer demo</a>
+  </nav>
+</header>
+<main>
+  <aside>
+    <p class="eyebrow">KAALCHAKRA CTF 2.0</p>
+    <h1>Team<br>registration</h1>
+    <p>Enter solo or register a team of up to three.</p>
+    <p class="demo-note"><strong>Demo only</strong><br>Use sample names and emails. Entries stay in this browser.</p>
+  </aside>
+  <div class="panel">
+    <section id="register" aria-labelledby="register-title">
+      <h2 id="register-title">Register your team</h2>
+      <p id="availability" role="status"></p>
+      <form id="signup">
+        <fieldset id="signup-fields">
+          <label>Competition bracket<select name="track" required><option value="">Choose a bracket</option><option>Students</option><option>Professionals</option><option disabled>Law Enforcement · By nomination</option></select></label>
+          <p id="fee" class="muted" hidden>Student fee ₹350 (exclusive of GST). The demo collects no payment.</p>
+          <label>Team name<input name="team" required maxlength="64"></label>
+          <div class="pair">
+            <label>Captain name<input name="captain" required maxlength="80"></label>
+            <label>Captain email<input name="email" type="email" required maxlength="120" placeholder="captain@example.com"></label>
+          </div>
+          <label>Team size<select name="size"><option value="1">1 · Solo</option><option value="2">2 members</option><option value="3">3 members</option></select></label>
+          <label hidden>Member 2 name<input name="member2" maxlength="80" disabled></label>
+          <label hidden>Member 3 name<input name="member3" maxlength="80" disabled></label>
+          <button type="submit">Register demo team</button>
+        </fieldset>
+      </form>
+      <p id="signup-note" role="status"></p>
+    </section>
+    <section id="status" aria-labelledby="status-title" hidden>
+      <h2 id="status-title">Check registration status</h2>
+      <form id="lookup">
+        <label>Registration reference<input name="reference" required placeholder="KC-XXXXXXXXXXXX"></label>
+        <label>Captain email<input name="email" type="email" required></label>
+        <button type="submit">Check status</button>
+      </form>
+      <p id="lookup-note" role="status"></p>
+    </section>
+    <section id="organizer" aria-labelledby="organizer-title" hidden>
+      <h2 id="organizer-title">Organizer dashboard</h2>
+      <p class="muted">This demo dashboard is open to anyone using this browser.</p>
+      <form id="settings">
+        <div class="pair">
+          <label>Registration<select name="open"><option value="true">Open</option><option value="false">Closed</option></select></label>
+          <label>Participant cap<input name="cap" type="number" min="1" max="10000" required></label>
+        </div>
+        <div class="actions"><button type="submit">Save settings</button><button id="export" class="secondary" type="button">Export CSV</button></div>
+      </form>
+      <p id="organizer-note" role="status"></p>
+      <p id="summary"></p>
+      <div id="teams"></div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

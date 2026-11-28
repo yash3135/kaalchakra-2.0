@@ -105,7 +105,8 @@ function updateScene(y) {
   progressBar.style.transform = `scaleX(${clamp(scrollY / Math.max(1, metrics.total))})`;
   if (paused) { paintVoyage(1); paintBounty(1); return; }
   paintVoyage(segment(y, metrics.voyageTop, metrics.voyageTop + metrics.voyageDistance));
-  const t = segment(y, metrics.introTop, metrics.introTop + metrics.introDistance) * 10;
+  const compactIntro = matchMedia('(max-width: 700px), (max-height: 620px)').matches;
+  const t = compactIntro ? 0 : segment(y, metrics.introTop, metrics.introTop + metrics.introDistance) * 10;
   window.KaalchakraAudio?.scene('intro', t / 10);
   const out = segment(t, 1.2, 3.6) ** 2;
   brand.style.transform = `translateY(${-metrics.height * .35 * out}px)`;

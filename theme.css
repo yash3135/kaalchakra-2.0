@@ -1,3 +1,14 @@
+html { font-size: 112.5%; }
+
+/* Use the interface typeface for copy visitors need to scan. */
+.participation-tracks .tracks-intro,
+.participation-tracks .journey-card > p.track-audience,
+.rules p,
+.faq p,
+.team-page main p {
+  font-family: var(--ui);
+}
+
 #theme-toggle { position: fixed; left: 18px; bottom: 18px; z-index: 90; min-height: 44px; padding: 9px 15px; border: 1px solid #ceaa67; background: #0b1713; color: #f0d59c; font: 600 1rem/1.4 'Manrope', Arial, sans-serif; letter-spacing: .04em; cursor: pointer; box-shadow: 0 4px 15px #0006; }
 #theme-toggle:hover { filter: brightness(1.2); }
 #theme-toggle:focus-visible { outline: 2px solid #ceaa67; outline-offset: 3px; }
@@ -78,9 +89,6 @@ html[data-theme="light"] .registration-options small,html[data-theme="light"] .r
 .intro-brand .emblem-orbit { width: 100%; border: 1px solid #d7aa5666; background: none; box-shadow: 0 0 24px #e7bc4d12; }
 .intro-brand .watch-reveal { margin-top: 24px; }
 .rules-terms { margin-top: 28px; font: 1rem/1.7 'Manrope', sans-serif; }
-@media (max-width: 700px) { .intro-brand h1 { white-space: normal; font-size: clamp(25px, 6.7vw, 48px); } }
-@media (max-width: 700px) { .intro-brand .emblem-stage { width: clamp(220px, min(76vw, 39svh), 330px); } }
-@media (max-height: 620px) { .intro-brand .emblem-stage { width: clamp(175px, 34svh, 215px); margin-top: 12px; margin-bottom: 16px; } }
 
 /* Give the larger navigation and contact text room on narrower screens. */
 @media (min-width: 1001px) and (max-width: 1400px) {
@@ -89,3 +97,83 @@ html[data-theme="light"] .registration-options small,html[data-theme="light"] .r
 }
 .contact-card { min-width: 0; }
 .footer-main > a:last-child { overflow-wrap: anywhere; }
+
+/* Keep the hero and its story in the page flow when space is limited. */
+@media (max-width: 700px), (max-height: 620px) {
+  .intro-wrapper { height: auto; }
+  .intro-stage { position: relative; top: auto; height: auto; min-height: 0; }
+  .intro-brand,
+  .motion-paused .intro-brand {
+    position: relative;
+    inset: auto;
+    height: auto;
+    min-height: 0;
+    padding: 120px 16px 32px;
+    gap: 12px;
+  }
+  .intro-brand .host-kicker,
+  .intro-brand .edition-kicker {
+    display: block;
+    margin: 0;
+    font: 600 .8rem/1.5 var(--ui);
+    letter-spacing: .04em;
+  }
+  .intro-brand .emblem-stage { width: clamp(150px, 52vw, 225px); margin: 12px 0; }
+  .intro-brand h1 {
+    margin: 0;
+    max-width: 100%;
+    font-size: clamp(1.56rem, 8.6vw, 2.11rem);
+    line-height: 1.2;
+    letter-spacing: .02em;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .intro-brand .hero-cta,
+  .intro-brand .watch-reveal {
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 44px;
+    margin: 0;
+    font: 600 1rem/1.4 var(--ui);
+  }
+  .intro-brand .watch-reveal { font-size: .9rem; }
+  .intro-brand .intro-cue,
+  .intro-stage .scene-two { display: none; }
+  .intro-stage .intro-story,
+  .motion-paused .intro-stage .intro-story {
+    position: relative;
+    inset: auto;
+    width: min(100% - 32px, 560px);
+    margin: 0 auto 28px;
+    padding: 20px 12px;
+    transform: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  .intro-story h2 { font-size: clamp(1.5rem, 7vw, 2.5rem); line-height: 1.25; }
+  .intro-story p:last-child { font: 1rem/1.6 var(--ui); }
+  .intro-story p:last-child br { display: none; }
+}
+
+@media (max-width: 700px) {
+  main :is(h1, h2, h3, p, li, summary, dd) { overflow-wrap: anywhere; }
+  main :is(.section-heading, .journey-heading, .team-heading) h2,
+  .faq h2,
+  .team-contact h2 { font-size: clamp(1.45rem, 7vw, 1.78rem); line-height: 1.25; }
+  .participation-tracks .journey-card h3,
+  .rules-grid h3,
+  .contact-card h3,
+  .team-page .team-card h3,
+  .team-page .team-pending h3 { font-size: 1.2rem; line-height: 1.35; }
+  .rules-grid p,
+  .faq-list details p,
+  .team-page .team-detail,
+  .team-page .team-pending p:not(.team-role) { font-size: .95rem; line-height: 1.6; }
+  main .eyebrow,
+  .track-meta .track-access,
+  .team-page .team-role { font-size: .8rem; letter-spacing: .04em; }
+  .track-meta { flex-wrap: wrap; }
+  .faq-list summary { gap: .75rem; }
+  .footer-main .brand > span { white-space: normal; }
+}
