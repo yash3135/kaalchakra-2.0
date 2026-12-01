@@ -12,7 +12,7 @@
     if (button) {
       button.setAttribute('aria-pressed', String(theme === 'light'));
       button.setAttribute('aria-label', theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
-      button.textContent = theme === 'light' ? '☾ Dark mode' : '☀ Light mode';
+      button.textContent = theme === 'light' ? '☾' : '☀';
     }
   }
   applyTheme();

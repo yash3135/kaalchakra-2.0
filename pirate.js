@@ -87,7 +87,7 @@ const track = $('.journey-track'), wheel = $('.journey-wheel img'), stages = $$(
 const chestClosed = $('.chest-closed'), chestOpen = $('.chest-open'), treasureLight = $('.treasure-light');
 const bountyStage = $('.bounty-stage'), bountyScene = $('.treasure-scene'), bountyRings = $('.vault-rings'), bountyKey = $('.bounty-key');
 const bountyPulse = $('.vault-spark-ring'), bountyCue = $('.bounty-scroll-cue');
-const bountyBriefs = $$('.bounty-brief'), bountyChapters = $$('.bounty-chapters span');
+const bountyBriefs = $$('.bounty-brief'), prizeAmount = $('.prize-reveal strong');
 const vaultLanternLit = $('.vault-lantern-lit'), vaultLanternUnlit = $('.vault-lantern-unlit');
 const bountyLoot = $$('.bounty-loot').map(element => ({ element, x: Number(element.dataset.x), y: Number(element.dataset.y), turn: Number(element.dataset.turn) }));
 const bountySparks = $$('.vault-sparks i').map(element => ({ element, x: Number(element.dataset.x), y: Number(element.dataset.y), turn: Number(element.dataset.turn) }));
@@ -182,7 +182,9 @@ function paintBounty(progress) {
   bountyPulse.style.transform = `translate(-50%,-50%) scale(${mix(.4, 4.5 * unit, pulse)})`;
   bountyPulse.style.opacity = Math.sin(pulse * Math.PI) * .6;
   const phase = p < .27 ? 0 : p < .64 ? 1 : 2;
-  bountyBriefs.forEach((brief, i) => { brief.classList.toggle('active', i === phase); brief.setAttribute('aria-hidden', String(i !== phase)); bountyChapters[i].classList.toggle('active', i === phase); });
+  bountyBriefs.forEach((brief, i) => { brief.classList.toggle('active', i === phase); brief.setAttribute('aria-hidden', String(i !== phase)); });
+  const amount = `₹${(Math.round(350000 * easeOut(segment(p, .5, .78)) / 1000) * 1000).toLocaleString('en-IN')}+`;
+  if (prizeAmount.textContent !== amount) prizeAmount.textContent = amount;
   bountyCue.style.opacity = 1 - segment(p, .58, .8);
 }
 bountyStage.addEventListener('pointermove', event => {
@@ -269,6 +271,5 @@ function animateParticles(time) {
 }
 function resumeParticles() { if (!particleFrame && !paused && !document.hidden) particleFrame = requestAnimationFrame(animateParticles); }
 document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(particleFrame); particleFrame = undefined; } else resumeParticles(); });
-motionButton.addEventListener('click', resumeParticles);
 reduced.addEventListener('change', resumeParticles);
 resizeCanvas(); resumeParticles();

@@ -1,4 +1,4 @@
-html { font-size: 112.5%; }
+html { font-size: clamp(100%, 0.9rem + 0.25vw, 112.5%); }
 
 /* Use the interface typeface for copy visitors need to scan. */
 .participation-tracks .tracks-intro,
@@ -176,4 +176,85 @@ html[data-theme="light"] .registration-options small,html[data-theme="light"] .r
   .track-meta { flex-wrap: wrap; }
   .faq-list summary { gap: .75rem; }
   .footer-main .brand > span { white-space: normal; }
+}
+
+.visually-hidden { position: absolute !important; width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0 !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; border: 0 !important; }
+
+/* Theme toggle: icon only. */
+#theme-toggle { width: 44px; height: 44px; padding: 0; display: grid; place-items: center; font-size: 1.25rem; line-height: 1; letter-spacing: 0; border-radius: 50%; }
+@media (max-width: 700px) { #theme-toggle { padding: 0; font-size: 1.125rem; } }
+
+/* Hero: never let centred content slide up under the fixed header. */
+.intro-brand { justify-content: safe center; }
+
+.host-lockup strong b { font-weight: 800; }
+
+/* Prize card sizes to its content so the counter never spills out of the chest frame. */
+.prize-reveal { width: max-content; max-width: 92%; padding: 10px 22px; }
+.prize-reveal strong { white-space: nowrap; font-variant-numeric: tabular-nums; font-size: clamp(1.25rem, 2.2vw, 1.875rem); }
+
+/* Crew placeholders until profiles are confirmed. */
+.team-avatar { width: 88px; height: 110px; flex-shrink: 0; display: grid; place-items: center; border: 1px dashed #ceaa6788; border-radius: 3px; color: #ceaa67aa; font: 2rem var(--display); }
+.team-card-placeholder h3 { opacity: .75; }
+
+/* ==========================================================================
+   Typography reset: two faces only, one scale.
+   Cinzel = headings. Manrope = everything people read.
+   (IM Fell English is kept only for the rules scroll, where it reads as ink.)
+   ========================================================================== */
+:root { --body: 'Manrope', Arial, sans-serif; }
+body { font: 1rem/1.65 var(--ui); }
+
+main h1:not(.visually-hidden) { font: 600 clamp(2rem, 1.2rem + 3vw, 3.5rem)/1.15 var(--display); letter-spacing: 0; }
+main h2 { font: 600 clamp(1.75rem, 1.15rem + 2.2vw, 2.875rem)/1.2 var(--display) !important; letter-spacing: 0 !important; }
+main h3 { font-family: var(--display); font-weight: 600; font-size: clamp(1.125rem, 1rem + .4vw, 1.3125rem); line-height: 1.35; }
+/* Accent words keep the colour, lose the second typeface. */
+:is(h1, h2, h3) em { font: inherit !important; font-style: normal !important; letter-spacing: inherit !important; }
+
+main .eyebrow { font: 600 .8125rem/1.5 var(--ui) !important; letter-spacing: .16em !important; }
+
+/* Body copy: one size everywhere. */
+main :is(p, li, dd, summary):not(.eyebrow):not([class*="kicker"]):not(.team-role):not(.chart-caption):not(.voyage-scroll-hint):not(.bounty-scroll-cue):not(.archive-date):not(.dispatch-small) {
+  font-family: var(--ui) !important; font-size: 1rem !important; line-height: 1.65 !important; letter-spacing: 0;
+}
+main :is(.section-heading, .sponsorship-heading, .journey-heading) > p:not(.eyebrow),
+main .about-copy > p:not(.eyebrow) { font-size: 1.125rem !important; }
+.faq-list summary { font-weight: 600 !important; }
+
+/* ==========================================================================
+   Rules on the parchment scroll (9-slice border-image, one 26 KB WebP).
+   ========================================================================== */
+.rules { background: none; }
+.rules-scroll {
+  max-width: 1000px; margin: 0 auto;
+  border-style: solid; border-width: 110px 64px 92px;
+  border-image: url('images/2.0/scroll.webp') 105 60 85 fill / 110px 64px 92px stretch;
+  padding: 8px 34px 0;
+  color: #3a2716;
+  filter: drop-shadow(0 18px 30px #0008);
+}
+.rules-scroll .section-heading { margin-bottom: 28px; }
+.rules-scroll .eyebrow { color: #6b2a10 !important; margin-bottom: 8px !important; }
+.rules-scroll h2 { color: #2b1b0e !important; }
+.rules-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 40px; }
+.rules-scroll .rules-grid article { padding: 0 0 18px; border: 0; border-bottom: 1px solid #5a3a1e44; background: none; }
+.rules-scroll .rules-grid h3 { color: #4a1f0e !important; font: 700 1.0625rem/1.35 var(--display) !important; margin-bottom: 6px; }
+#rules .rules-grid p,
+#rules .rules-terms { color: #3a2716 !important; font-family: 'IM Fell English', Georgia, serif !important; font-size: 1.0625rem !important; line-height: 1.55 !important; }
+#rules .rules-terms { margin-top: 18px; font-size: .9375rem !important; font-style: italic; text-align: center; }
+@media (max-width: 760px) {
+  .rules-scroll { border-width: 66px 26px 56px; border-image-width: 66px 26px 56px; padding: 4px 14px 0; }
+  .rules-grid { grid-template-columns: 1fr; gap: 16px; }
+}
+
+/* Close the dead gap between About and the pinned brackets stage. */
+.about.section { padding-bottom: 64px; }
+.journey-stage { justify-content: flex-start; padding-top: 120px; }
+
+/* Phones: floating controls shrink so they stop covering content. */
+@media (max-width: 700px) {
+  #theme-toggle { width: 36px; height: 36px; left: 10px; bottom: 10px; font-size: 1rem; }
+  .sound-dock { width: auto; height: 38px; right: 10px; bottom: 10px; padding: 2px 6px; }
+  .sound-dock > button { height: 32px; padding: 4px 6px; }
+  .sound-dock .sound-label { display: none; }
 }
