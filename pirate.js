@@ -97,11 +97,24 @@ const route = $('.route-draw');
 const routeLength = route.getTotalLength();
 route.style.strokeDasharray = routeLength;
 route.style.strokeDashoffset = routeLength;
+const rulesPaper = $('.rules-scroll');
 function measure() {
   const top = el => el.getBoundingClientRect().top + scrollY;
+  if (rulesPaper) rulesPaperTop = top(rulesPaper);
   metrics = { height: innerHeight, introTop: top(intro), introDistance: Math.max(1, intro.offsetHeight - $('.intro-stage').offsetHeight), journeyTop: top(journey), journeyDistance: Math.max(1, journey.offsetHeight - $('.journey-stage').offsetHeight), bountyTop: top(bounty), bountyDistance: Math.max(1, bounty.offsetHeight - $('.bounty-stage').offsetHeight), voyageTop: top($('#voyage')), voyageDistance: Math.max(1, $('#voyage').offsetHeight - $('.timeline-stage').offsetHeight), total: document.documentElement.scrollHeight - innerHeight };
+  metrics.mapEntry = metrics.introTop + brand.offsetHeight - innerHeight;
 }
+let rulesPaperTop = 0;
+let lastRulesFold;
 function updateScene(y) {
+  if (rulesPaper) {
+    const entry = (metrics.height + y - rulesPaperTop) / metrics.height;
+    const fold = paused ? 0 : 1 - segment(entry, .06, .64);
+    if (fold !== lastRulesFold) {
+      rulesPaper.style.setProperty('--rules-closed', fold);
+      lastRulesFold = fold;
+    }
+  }
   progressBar.style.transform = `scaleX(${clamp(scrollY / Math.max(1, metrics.total))})`;
   if (paused) { paintVoyage(1); paintBounty(1); return; }
   paintVoyage(segment(y, metrics.voyageTop, metrics.voyageTop + metrics.voyageDistance));
@@ -113,7 +126,10 @@ function updateScene(y) {
   brand.style.opacity = 1 - out;
   brand.style.pointerEvents = out > .85 ? 'none' : '';
   brand.inert = out > .95;
-  captain.style.transform = `translateX(${130 * segment(t, .8, 3.4) ** 3}%)`;
+  const captainExit = compactIntro
+    ? (reduced.matches ? 0 : segment(y, metrics.mapEntry, metrics.mapEntry + metrics.height * .32))
+    : segment(t, .8, 3.4) ** 3;
+  captain.style.transform = `translateX(${130 * captainExit}%)`;
   captain.style.opacity = 1 - segment(t, 2.2, 3.4) ** 2;
   crab.style.transform = `translate(${-180 * segment(t, .5, 3)}px,${110 * segment(t, .5, 3)}px)`;
   cue.style.opacity = 1 - segment(t, .3, 1.2);
@@ -246,6 +262,18 @@ if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => entries.forEach(entry => {
     if (entry.isIntersecting) { entry.target.classList.add('in-view'); observer.unobserve(entry.target); }
   }), { threshold: .08, rootMargin: '0px 0px -25px 0px' });
+  const footerWordmark = $('.footer-wordmark');
+  if (footerWordmark) {
+    const letters = Array.from(footerWordmark.textContent.trim(), (character, index) => {
+      if (character === ' ') return document.createTextNode(' ');
+      const letter = document.createElement('span');
+      letter.textContent = character;
+      letter.style.setProperty('--letter-delay', `${index * 55}ms`);
+      return letter;
+    });
+    footerWordmark.replaceChildren(...letters);
+    observer.observe(footerWordmark);
+  }
   $$('.reveal').forEach((el, i) => { if (!paused) el.classList.add('will-reveal'); el.style.transitionDelay = `${i % 2 * .12}s`; observer.observe(el); });
   const navObserver = new IntersectionObserver(entries => entries.forEach(entry => {
     if (!entry.isIntersecting) return;
