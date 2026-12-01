@@ -258,3 +258,28 @@ main .about-copy > p:not(.eyebrow) { font-size: 1.125rem !important; }
   .sound-dock > button { height: 32px; padding: 4px 6px; }
   .sound-dock .sound-label { display: none; }
 }
+
+/* Phones: drop the compass, show challenge categories as a clean icon grid. */
+@media (max-width: 700px) {
+  .domain-chart .chart-rings,
+  .domain-chart .domain-wheel { display: none !important; }
+  .domain-chart { height: auto !important; width: 100% !important; padding: 0 !important; aspect-ratio: auto !important; }
+  .domain-chart .domain-tabs {
+    position: static !important; inset: auto !important; width: 100% !important;
+    display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+    overflow: visible !important; padding: 0 !important;
+  }
+  .domain-chart .domain-tab {
+    position: relative !important; top: auto !important; left: auto !important; transform: none !important;
+    width: auto !important; min-width: 0 !important; height: auto !important; min-height: 64px;
+    padding: 10px 12px !important; border: 1px solid #c7a45c33; background: #0c1914cc; border-radius: 4px;
+  }
+  .domain-chart .domain-tab:last-child { grid-column: 1 / -1; }
+  .domain-chart .domain-tab > span { flex-direction: row !important; justify-content: flex-start !important; gap: 10px !important; height: auto !important; transform: none !important; }
+  .domain-chart .domain-tab img { width: 30px !important; height: 34px !important; object-fit: contain; transform: none !important; }
+  .domain-chart .domain-tab b { font-size: .9375rem !important; text-align: left; background: none !important; padding: 0 !important; }
+  .domain-chart .domain-tab.active { border-color: #e0bd72; background: #c9a15926; }
+  html[data-theme="light"] .domain-chart .domain-tab { background: #fff8e7cc; border-color: #87592e55; }
+  html[data-theme="light"] .domain-chart .domain-tab.active { background: #eadbc0; border-color: #6e2c1b; }
+  .domain-layout { gap: 20px !important; }
+}
