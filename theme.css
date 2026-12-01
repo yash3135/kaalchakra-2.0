@@ -187,7 +187,7 @@ html[data-theme="light"] .registration-options small,html[data-theme="light"] .r
 /* Hero: never let centred content slide up under the fixed header. */
 .intro-brand { justify-content: safe center; }
 
-.host-lockup strong b { font-weight: 800; }
+.host-lockup strong { font-weight: 700; }
 
 /* Prize card sizes to its content so the counter never spills out of the chest frame. */
 .prize-reveal { width: max-content; max-width: 92%; padding: 10px 22px; }
@@ -283,3 +283,6 @@ main .about-copy > p:not(.eyebrow) { font-size: 1.125rem !important; }
   html[data-theme="light"] .domain-chart .domain-tab.active { background: #eadbc0; border-color: #6e2c1b; }
   .domain-layout { gap: 20px !important; }
 }
+
+/* About card: logo is the hero of the card now that "CTF 2.0" is gone. */
+.about .dispatch > img.dispatch-logo.dispatch-logo { width: min(240px, 70%); height: auto; margin: 24px auto 12px; }
