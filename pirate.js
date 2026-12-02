@@ -262,18 +262,6 @@ if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => entries.forEach(entry => {
     if (entry.isIntersecting) { entry.target.classList.add('in-view'); observer.unobserve(entry.target); }
   }), { threshold: .08, rootMargin: '0px 0px -25px 0px' });
-  const footerWordmark = $('.footer-wordmark');
-  if (footerWordmark) {
-    const letters = Array.from(footerWordmark.textContent.trim(), (character, index) => {
-      if (character === ' ') return document.createTextNode(' ');
-      const letter = document.createElement('span');
-      letter.textContent = character;
-      letter.style.setProperty('--letter-delay', `${index * 55}ms`);
-      return letter;
-    });
-    footerWordmark.replaceChildren(...letters);
-    observer.observe(footerWordmark);
-  }
   $$('.reveal').forEach((el, i) => { if (!paused) el.classList.add('will-reveal'); el.style.transitionDelay = `${i % 2 * .12}s`; observer.observe(el); });
   const navObserver = new IntersectionObserver(entries => entries.forEach(entry => {
     if (!entry.isIntersecting) return;

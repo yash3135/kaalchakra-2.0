@@ -147,6 +147,23 @@ strong {
   background: var(--paper) url("assets/sea-chart.svg") center / cover
 }
 
+main :is(.about, .domains, .legacy, .faq, .sponsors).section,
+main .participation-tracks {
+  --paper-edge: #efe0c5;
+  background:
+    repeating-linear-gradient(8deg, transparent 0 3px, #79582905 3px 4px),
+    radial-gradient(ellipse at 50% 45%, #fff8e9, var(--paper-edge)) var(--paper);
+}
+
+main .domains.section,
+main .participation-tracks {
+  --paper-edge: #dce4d6;
+}
+
+main .sponsors.section {
+  --paper-edge: #ecd8ba;
+}
+
 .world-image {
   width: 100%;
   height: 100%;

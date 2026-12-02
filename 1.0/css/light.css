@@ -283,7 +283,6 @@ h3 { font-size: 1.125rem; font-weight: 600; }
 .hl-hero .summary { margin-top: 1.25rem; font-size: 1.1rem; }
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
-    .hl-photo { position: sticky; top: 3.6rem; }
     .hl-photo img { animation: hl-settle linear both; animation-timeline: scroll(root); animation-range: 0 55svh; }
     .hl-cue { animation: hl-fade linear both; animation-timeline: scroll(root); animation-range: 0 20svh; }
   }
@@ -397,7 +396,10 @@ body { font:20px/1.7 var(--body); color:var(--bone); background:linear-gradient(
 h2 { font:500 clamp(35px,4vw,62px)/1.24 var(--display); letter-spacing:-.02em; }
 h3 { font-family:var(--display); font-weight:500; }
 .hl-photo { height:100svh; }
-.hl-photo::after { height:30%; background:linear-gradient(transparent,#f4ead5); }
+.hl-photo::after {
+  height: 32%;
+  background: linear-gradient(to bottom, transparent, #f4ead518 25%, #f4ead580 60%, var(--void));
+}
 .hl-cue { color:#0f354b; }
 .hl-hero-text { padding-top:4rem; padding-bottom:5rem; }
 .hl-hero h1 { font:600 clamp(36px,4.8vw,72px)/1.2 var(--display); letter-spacing:.04em; }
@@ -445,8 +447,13 @@ h3 { font-family:var(--display); font-weight:500; }
 @media(max-width:700px) { .site-header { width:calc(100% - 40px); top:14px; height:67px; padding:0 17px; gap:10px; border-radius:6px; } .site-header .nav-lantern { display:none; } .site-header .brand>span { font-size:18px; } .site-header .brand small { font-size:9px; letter-spacing:.16em; } .site-header .nav-institute { width:76px; height:40px; } .site-header .menu-toggle { width:37px; height:37px; } }
 @media(max-width:374px) { .site-header .nav-institute { display:none; } .site-header .menu-toggle { margin-left:auto; } .site-header .brand>span { font-size:17px; } }
 
-/* Keep the introductory copy readable as the group photo scrolls behind it. */
-.hl-hero-text { z-index: 2; max-width: none; padding-inline: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter))); background: linear-gradient(#f4ead5b8, #f4ead5c9), url('../img/group.webp') center 58% / cover; text-shadow: none; }
+/* Continue the photo's parchment fade through the highlights copy. */
+.hl-hero-text {
+  max-width: none;
+  padding-inline: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter)));
+  background: linear-gradient(var(--void), #fbf3e3 65%, var(--void));
+  text-shadow: none;
+}
 .hl-hero-text .eyebrow, .hl-hero-text .title-en { color: #704516; }
 .hl-hero-text h1 { color: #36271c; text-shadow: none; }
 .hl-hero-text .summary { color: #493827; }

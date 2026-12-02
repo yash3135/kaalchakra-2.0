@@ -26,21 +26,26 @@ if (!reduce && "IntersectionObserver" in window) {
   }), { rootMargin: "0px 0px -8% 0px" });
   document.querySelectorAll(".head, .card, .thread li, .stats li, .gallery figure, .proof figure, .wide-photo, .faq details, .org-band")
     .forEach((el) => { el.classList.add("reveal"); io.observe(el); });
-}
 
-// Match the 2.0 navigation on smaller screens.
-const menuButton = document.querySelector('.menu-toggle');
-const navigation = document.querySelector('#navigation');
-const editionMenu = document.querySelector('.edition-menu');
-function closeMenu() { menuButton.setAttribute('aria-expanded', 'false'); navigation.classList.remove('is-open'); }
-menuButton.addEventListener('click', () => {
-  const open = menuButton.getAttribute('aria-expanded') !== 'true';
-  menuButton.setAttribute('aria-expanded', String(open));
-  navigation.classList.toggle('is-open', open);
-});
-navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-document.addEventListener('click', event => {
-  if (!event.target.closest('.edition-menu')) editionMenu.open = false;
-  if (!event.target.closest('.site-header')) closeMenu();
-});
-document.addEventListener('keydown', event => { if (event.key === 'Escape') { closeMenu(); editionMenu.open = false; } });
+  const numberFormat = new Intl.NumberFormat("en-IN");
+  const counters = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const stat = entry.target;
+      counters.unobserve(stat);
+      const label = stat.textContent;
+      const digits = label.match(/[\d,]+/);
+      if (!digits) continue;
+      const total = Number(digits[0].replaceAll(",", ""));
+      const start = performance.now();
+      function tick(now) {
+        const progress = Math.min(1, Math.max(0, (now - start) / 1100));
+        const value = Math.round(total * (1 - (1 - progress) ** 3));
+        stat.textContent = label.replace(digits[0], numberFormat.format(value));
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+      tick(start);
+    }
+  });
+  document.querySelectorAll(".stats strong").forEach(stat => counters.observe(stat));
+}

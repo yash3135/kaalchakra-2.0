@@ -17,6 +17,24 @@
   }
   applyTheme();
   document.addEventListener('DOMContentLoaded', () => {
+    const footerWordmark = document.querySelector('.footer-wordmark');
+    if (footerWordmark && 'IntersectionObserver' in window) {
+      const letters = Array.from(footerWordmark.textContent.trim(), (character, index) => {
+        if (character === ' ') return document.createTextNode(' ');
+        const letter = document.createElement('span');
+        letter.textContent = character;
+        letter.style.setProperty('--letter-delay', `${index * 55}ms`);
+        return letter;
+      });
+      footerWordmark.replaceChildren(...letters);
+      const observer = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          footerWordmark.classList.add('in-view');
+          observer.disconnect();
+        }
+      }, { threshold: .08 });
+      observer.observe(footerWordmark);
+    }
     const button = document.createElement('button');
     button.id = 'theme-toggle';
     button.type = 'button';
