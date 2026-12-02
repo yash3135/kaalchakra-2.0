@@ -375,6 +375,7 @@ html[data-theme="light"] .edition-footer { background: #0f354b; }
 /* Crew placeholders until profiles are confirmed. */
 .team-avatar { width: 88px; height: 110px; flex-shrink: 0; display: grid; place-items: center; border: 1px dashed #ceaa6788; border-radius: 3px; color: #ceaa67aa; font: 2rem var(--display); }
 .team-card-placeholder h3 { opacity: .75; }
+#team-leads .team-card-placeholder h3 { font-size: .875rem; line-height: 1.4; overflow-wrap: normal; }
 
 /* ==========================================================================
    Typography reset: two faces only, one scale.

@@ -1,25 +1,6 @@
 // Subtle interactive effects shared by both pages. Pure decoration: pages work fully without it.
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Torch: a soft light follows the pointer (mouse/trackpad only). CSS reads --mx/--my.
-if (!reduce && matchMedia("(pointer: fine)").matches) {
-  document.body.classList.add("torch");
-  addEventListener("pointermove", (e) => {
-    document.body.style.setProperty("--mx", `${e.clientX}px`);
-    document.body.style.setProperty("--my", `${e.clientY}px`);
-  }, { passive: true });
-}
-
-// Cards light up where the pointer is. CSS reads --cx/--cy.
-addEventListener("pointermove", (e) => {
-  const card = e.target.closest?.(".card");
-  if (!card) return;
-  const r = card.getBoundingClientRect();
-  card.style.setProperty("--cx", `${e.clientX - r.left}px`);
-  card.style.setProperty("--cy", `${e.clientY - r.top}px`);
-}, { passive: true });
-
-// Reveal blocks once as they scroll into view. Runs after main.js has rendered the content.
 if (!reduce && "IntersectionObserver" in window) {
   const io = new IntersectionObserver((entries) => entries.forEach((en) => {
     if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }

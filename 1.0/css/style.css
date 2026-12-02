@@ -33,11 +33,6 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
-/* faint film grain */
-body::before {
-  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 100; opacity: .05;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
 h1, h2, h3, h4, p { margin: 0; }
 a { color: inherit; }
 img { max-width: 100%; display: block; }
@@ -88,7 +83,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 }
 .hero-knot {
   position: absolute; z-index: -1; width: min(110vw, 46rem); top: 50%; left: 50%;
-  translate: -50% -50%; /* .torch adds a slight pointer parallax below */
+  translate: -50% -50%;
   fill: none; stroke: var(--raincoat); stroke-width: .35; opacity: .18;
   animation: turn 90s linear infinite;
 }
@@ -241,14 +236,10 @@ h3 { font-size: 1.125rem; font-weight: 600; }
 .socials a:hover { color: var(--raincoat); }
 
 /* ===== Interactive effects (js/fx.js sets the variables and classes) ===== */
-/* Torch: faint warm light under the pointer; the triquetra drifts against it */
-.torch::after { content: ""; position: fixed; inset: 0; z-index: 1; pointer-events: none;
-  background: radial-gradient(28rem circle at var(--mx, 50%) var(--my, 50%), rgb(214 165 55 / .07), transparent 65%); }
-.torch .hero-knot { translate: calc(-50% - (var(--mx, 50vw) - 50vw) / 35) calc(-50% - (var(--my, 50vh) - 50vh) / 35); transition: translate .4s ease-out; }
-/* Cards glow where the pointer is */
+/* Keep the hover highlight local to the card. */
 .card { position: relative; }
 .card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
-  background: radial-gradient(16rem circle at var(--cx, 50%) var(--cy, 50%), rgb(214 165 55 / .12), transparent 70%); }
+  background: radial-gradient(16rem circle, rgb(214 165 55 / .12), transparent 70%); }
 .card:hover::before { opacity: 1; }
 /* Reveal on scroll */
 .reveal { opacity: 0; translate: 0 1.1rem; transition: opacity .7s ease, translate .7s ease; }
@@ -284,11 +275,9 @@ h3 { font-size: 1.125rem; font-weight: 600; }
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
     .hl-photo { position: sticky; top: 3.6rem; }
-    .hl-photo img { animation: hl-settle linear both; animation-timeline: scroll(root); animation-range: 0 55svh; }
     .hl-cue { animation: hl-fade linear both; animation-timeline: scroll(root); animation-range: 0 20svh; }
   }
 }
-@keyframes hl-settle { from { scale: 1.12; } to { scale: 1; filter: brightness(.35); } }
 @keyframes hl-fade { to { opacity: 0; } }
 /* portrait screens: show the whole group photo uncropped */
 @media (max-aspect-ratio: 1 / 1) { .hl-photo { height: auto; } .hl-photo img { height: auto; } .hl-cue { display: none; } }
@@ -338,7 +327,6 @@ figcaption { color: var(--fog); font-size: .85rem; }
   --mono: "Manrope", sans-serif;
   --radius: 0px;
 }
-body { background: linear-gradient(180deg, #0a1614c7, #081310e4 55%, #060f0dee), url('../../images/2.0/cinematic/pirate-harbor.webp') center / cover fixed; }
 .nav { min-height: 76px; padding-inline: clamp(1rem, 4vw, 3rem); background: #07110ff2; border-bottom: 1px solid #c9a15966; }
 .brand .hi { color: #ead29e; font-family: Georgia, serif; }
 .brand b, .eyebrow, .caps { color: #d0ac67; }
@@ -374,7 +362,8 @@ figcaption { color: #c6c7b0; }
 
 /* Shared visual language from the local 2.0 homepage. */
 :root { --void:#070e0e; --cave:#0a1413; --line:#b68f4e55; --fog:#b5b8a6; --bone:#eee5cf; --raincoat:#ceaa67; --display:'Cinzel',Georgia,serif; --body:'IM Fell English',Georgia,serif; --mono:'Manrope',Arial,sans-serif; }
-body { font:20px/1.7 var(--body); color:var(--bone); background:linear-gradient(#070e0eec,#0a1413f2),url('../../images/2.0/cinematic/pirate-harbor.webp') center 60% / cover fixed; }
+body { font:20px/1.7 var(--body); color:var(--bone); isolation:isolate; }
+body::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; transform:translateZ(0); background:linear-gradient(#070e0eec,#0a1413f2),url('../../images/2.0/cinematic/pirate-harbor.webp') center 60% / cover; }
 .nav { position:fixed; top:26px; left:50%; transform:translateX(-50%); width:min(1320px,calc(100% - 160px)); height:78px; min-height:0; padding:0 28px; gap:30px; border:1px solid #c9a159bb; border-radius:9px; background:linear-gradient(160deg,#07100ef5,#0b1211f0); box-shadow:0 12px 40px #0007; }
 .nav::before { content:''; position:absolute; inset:4px; border:1px solid #c9a15944; border-radius:5px; pointer-events:none; }
 .nav-lantern { position:absolute; top:-11px; width:53px; height:108px; object-fit:contain; filter:drop-shadow(0 0 14px #dd9c3044); pointer-events:none; }
