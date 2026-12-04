@@ -9,7 +9,7 @@ html { font-size: clamp(100%, 0.9rem + 0.25vw, 112.5%); }
   font-family: var(--ui);
 }
 
-#theme-toggle { position: fixed; left: 18px; bottom: 18px; z-index: 90; min-height: 44px; padding: 9px 15px; border: 1px solid #ceaa67; background: #0b1713; color: #f0d59c; font: 600 1rem/1.4 'Manrope', Arial, sans-serif; letter-spacing: .04em; cursor: pointer; box-shadow: 0 4px 15px #0006; }
+#theme-toggle { position: fixed; left: 18px; bottom: 18px; z-index: 90; min-height: 44px; padding: 9px 15px; border: 1px solid #ceaa67; background: #0b1713; color: #f0d59c; font: 600 1rem/1.4 var(--ui); letter-spacing: .04em; cursor: pointer; box-shadow: 0 4px 15px #0006; }
 #theme-toggle:hover { filter: brightness(1.2); }
 #theme-toggle:focus-visible { outline: 2px solid #ceaa67; outline-offset: 3px; }
 html[data-theme="light"] #theme-toggle { background: #fff8e7; color: #36271c; border-color: #8c5e2a; box-shadow: 0 4px 15px #54392733; }
@@ -24,13 +24,13 @@ html[data-theme="dark"] a:is(:hover, :focus-visible) img.stellar-logo { filter: 
 .sponsorship-heading > p:last-child { font-size: 1.4375rem; }
 .sponsorship-tiers { display: grid; gap: 34px; }
 .sponsorship-tier-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 14px; }
-.sponsorship-tier-heading h3 { color: #f0d59c; font: 600 1rem/1.5 'Manrope', sans-serif; text-transform: uppercase; letter-spacing: .15em; }
-.sponsorship-tier-heading p { color: #c7c2ac; font: 1rem/1.5 'Manrope', sans-serif; }
+.sponsorship-tier-heading h3 { color: #f0d59c; font: 600 1rem/1.5 var(--ui); text-transform: uppercase; letter-spacing: .15em; }
+.sponsorship-tier-heading p { color: #c7c2ac; font: 1rem/1.5 var(--ui); }
 .sponsorship-slots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
-.sponsorship-slot { min-width: 0; min-height: 112px; padding: 18px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; text-align: center; color: #e9d2a0; border: 1px dashed #b68f4e99; background: #101d18aa; font: 500 1rem/1.5 'Manrope', sans-serif; transition: background .2s, border-color .2s; }
+.sponsorship-slot { min-width: 0; min-height: 112px; padding: 18px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; text-align: center; color: #e9d2a0; border: 1px dashed #b68f4e99; background: #101d18aa; font: 500 1rem/1.5 var(--ui); transition: background .2s, border-color .2s; }
 .sponsorship-slot:hover, .sponsorship-slot:focus-visible { border-color: #f0d59c; background: #c9a15920; }
 .sponsorship-slot small { color: #b5b8a6; font-size: 1rem; }
-.sponsorship-contact, .sponsorship-archive { margin-top: 28px; font: 1rem/1.6 'Manrope', sans-serif; }
+.sponsorship-contact, .sponsorship-archive { margin-top: 28px; font: 1rem/1.6 var(--ui); }
 .sponsorship-contact a, .sponsorship-archive a { color: #f0d59c; text-decoration: underline; text-underline-offset: 4px; }
 html[data-theme="light"] .sponsorship-tier-heading h3, html[data-theme="light"] .sponsorship-contact a, html[data-theme="light"] .sponsorship-archive a { color: #0f354b; }
 html[data-theme="light"] .sponsorship-tier-heading p, html[data-theme="light"] .sponsorship-slot small { color: #5e4a36; }
@@ -48,9 +48,9 @@ html[data-theme="light"] .sponsorship-slot:hover, html[data-theme="light"] .spon
 .registration-dialog-inner h2 { margin-bottom:12px; }
 .registration-close { position:absolute; top:12px; right:16px; border:0; background:none; color:inherit; font-size:32px; cursor:pointer; }
 .registration-options { display:grid; gap:10px; margin:24px 0; }
-.registration-options button { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:16px; border:1px solid #b68f4e77; background:#102019; color:#eee5cf; text-align:left; font:600 1rem/1.5 'Manrope',sans-serif; }
+.registration-options button { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:16px; border:1px solid #b68f4e77; background:#102019; color:#eee5cf; text-align:left; font:600 1rem/1.5 var(--ui); }
 .registration-options small { color:#d4bc87; font-size:0.875rem; }
-.registration-contact { color:#f0d59c; font:1rem 'Manrope',sans-serif; text-decoration:underline; }
+.registration-contact { color:#f0d59c; font:1rem var(--ui); text-decoration:underline; }
 @keyframes registration-enter { from { opacity:0; transform:translateY(14px) scale(.98); } }
 .contact-section { background:linear-gradient(#06100ee8,#06100edb),url('images/2.0/cinematic/pirate-harbor.webp') center/cover; }
 .contact-grid { display:grid; grid-template-columns:1.2fr 1fr 1fr; gap:16px; }
@@ -59,11 +59,11 @@ html[data-theme="light"] .sponsorship-slot:hover, html[data-theme="light"] .spon
 .contact-card h3, .home-footer .footer-wordmark { color:#f0d59c; }
 .contact-people { display:grid; gap:18px; }
 .contact-people div { display:grid; gap:5px; }
-.contact-card strong,.contact-card a { overflow-wrap:anywhere; font:1rem/1.6 'Manrope',sans-serif; }
+.contact-card strong,.contact-card a { overflow-wrap:anywhere; font:1rem/1.6 var(--ui); }
 .contact-card a { color:#d8c18a; }
 .contact-support { display:flex; flex-direction:column; align-items:flex-start; gap:16px; }
 .contact-support h3 { margin:0; }
-.contact-links { display:flex; flex-wrap:wrap; justify-content:center; gap:20px; margin-top:30px; font:1rem/1.5 'Manrope',sans-serif; color:#e0c993; }
+.contact-links { display:flex; flex-wrap:wrap; justify-content:center; gap:20px; margin-top:30px; font:1rem/1.5 var(--ui); color:#e0c993; }
 .footer-main .footer-organizers { display:block; text-align:center; line-height:1.7; }
 .home-footer .footer-main { justify-content: center; padding-bottom: 0; }
 /* Decorative chart instruments at the outer edges of the homepage footer. */
@@ -164,7 +164,7 @@ html[data-theme="light"] .registration-options small,html[data-theme="light"] .r
 }
 .edition-brand { display: flex; align-items: center; gap: clamp(5px, 1vw, 14px); height: 85%; }
 .edition-brand span { color: #f0d59c; text-align: center; white-space: nowrap; font: 500 clamp(.82rem, 3.6vw, 1.5rem)/1.3 'Cinzel', Georgia, serif; }
-.edition-brand small { display: block; margin-top: .2em; font: 500 .65em/1.4 'Manrope', sans-serif; letter-spacing: .14em; }
+.edition-brand small { display: block; margin-top: .2em; font: 500 .65em/1.4 var(--ui); letter-spacing: .14em; }
 .edition-header .edition-logo { width: clamp(36px, 9vw, 82px); height: 100%; object-fit: contain; }
 .site-header.edition-header .nav-institute {
   display: block;
@@ -183,7 +183,6 @@ html[data-theme="light"] .registration-options small,html[data-theme="light"] .r
 .edition-return-link { font-size: 1.375rem; }
 .edition-footer {
   --display: 'Cinzel', Georgia, serif;
-  --ui: 'Manrope', sans-serif;
   --gold: #ceaa67;
   position: relative;
   padding: 45px 0 80px;
@@ -384,10 +383,13 @@ html[data-theme="light"] .edition-footer { background: #0f354b; }
 
 /* ==========================================================================
    Typography reset: two faces only, one scale.
-   Cinzel = headings. Manrope = everything people read.
-   (IM Fell English is kept only for the rules scroll, where it reads as ink.)
+   Cinzel = every heading. Manrope (--ui) = everything people read.
    ========================================================================== */
-:root { --body: 'Manrope', Arial, sans-serif; }
+:root {
+  --display: 'Cinzel', Georgia, serif;
+  --ui: 'Manrope', Arial, sans-serif;
+  --body: var(--ui);
+}
 body { font: 1rem/1.65 var(--ui); }
 
 main h1:not(.visually-hidden) { font: 600 clamp(2rem, 1.2rem + 3vw, 3.5rem)/1.15 var(--display); letter-spacing: 0; }
@@ -456,7 +458,7 @@ main .about-copy > p:not(.eyebrow) { font-size: 1.125rem !important; }
 .rules-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 26px; }
 .rules-scroll .rules-grid article { padding: 0 0 18px; border: 0; border-bottom: 1px solid #5a3a1e44; background: none; }
 .rules-scroll .rules-grid h3 { color: #ffe3ab !important; font: 700 1.0625rem/1.35 var(--display) !important; margin-bottom: 6px; }
-#rules .rules-grid p { color: #fff1d9 !important; font-family: 'IM Fell English', Georgia, serif !important; font-size: 1.0625rem !important; line-height: 1.55 !important; }
+#rules .rules-grid p { color: #fff1d9 !important; font-family: var(--ui) !important; font-size: 1.0625rem !important; line-height: 1.55 !important; }
 .rules-terms { margin-top: 18px; text-align: center; }
 @media (min-width: 901px) {
   .rules.section { padding-block: 14px; }
@@ -554,3 +556,38 @@ main .about-copy > p:not(.eyebrow) { font-size: 1.125rem !important; }
 
 /* About card: logo is the hero of the card now that "CTF 2.0" is gone. */
 .about .dispatch > img.dispatch-logo.dispatch-logo { width: min(240px, 70%); height: auto; margin: 24px auto 12px; }
+
+/* One heading face everywhere, one body face everywhere. */
+:is(h1, h2, h3, .brand > span, .hero-cta, .prize-reveal strong, .archive-stats strong) { font-family: var(--display) !important; font-weight: 600 !important; }
+.brand small { font-family: var(--ui) !important; }
+
+/* Hero kicker: same font on every screen, clear gap before "PRESENTS". */
+.intro-brand .host-kicker { font: 600 .8125rem/1.5 var(--ui) !important; letter-spacing: .16em !important; }
+.intro-brand .host-kicker .host-name { display: block; margin-bottom: .9em; font: 600 clamp(.9375rem, 2.1vw, 1.375rem)/1.35 var(--ui) !important; letter-spacing: .08em; color: inherit; }
+
+/* Sponsors: centred pyramid (1 · 2 · 3 · 5, then partners). */
+.sponsorship-heading { margin-inline: auto; text-align: center; }
+.sponsorship-tier-heading { justify-content: center; text-align: center; }
+.sponsorship-tier-heading h3 { font-size: 1.375rem !important; }
+.sponsorship-slots { display: flex !important; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.sponsorship-slot { flex: 0 1 190px; }
+@media (max-width: 600px) { .sponsorship-slot { flex-basis: calc(50% - 6px); } }
+.sponsorship-contact { text-align: center; }
+/* Sponsor call to action sits at the bottom, beside the enquiry email. */
+.sponsorship-cta { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 24px; margin-top: 36px; }
+.sponsorship-cta .sponsorship-contact, .sponsorship-cta .sponsor-form-button { margin: 0; }
+
+/* Contact: one centred block, no cards. */
+.contact-simple { display: grid; justify-items: center; gap: 22px; text-align: center; }
+.contact-support-line { margin: 0; }
+.contact-support-line a { color: #f0d59c; text-decoration: underline; text-underline-offset: 4px; }
+.contact-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 16px; }
+.contact-simple .contact-links { margin-top: 4px; }
+html[data-theme="light"] .contact-support-line a { color: #6e2c1b; }
+
+/* Terms line reads like the navbar links: same face, size, weight and spacing. */
+#rules .rules-terms { font: 500 1rem/1.5 var(--ui) !important; letter-spacing: 0 !important; text-transform: none !important; color: #d9d0ba !important; }
+#rules .rules-terms { text-wrap: balance; }
+
+/* About card tagline uses the same heading face as "Think. Collaborate." */
+.about .dispatch .dispatch-small { font-family: var(--display) !important; font-style: normal !important; font-weight: 600 !important; }
