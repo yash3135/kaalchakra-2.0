@@ -608,10 +608,11 @@ html[data-theme="light"] .contact-support-line a { color: #6e2c1b; }
 .host-lockup img.host-emblem { width: 70px; height: auto; flex-shrink: 0; }
 .host-lockup { align-items: center; }
 
-/* Hero host line: white name on dark, navy name + "PRESENTS" on light. */
-html:not([data-theme="light"]) .intro-brand .host-kicker .host-name { color: #fff !important; }
-html[data-theme="light"] .intro-brand .host-kicker,
-html[data-theme="light"] .intro-brand .host-kicker .host-name { color: #0f354b !important; }
+/* Hero host line. Dark: gold name, white "PRESENTS". Light: black name, navy "PRESENTS". */
+html:not([data-theme="light"]) .intro-brand .host-kicker { color: #fff !important; }
+html:not([data-theme="light"]) .intro-brand .host-kicker .host-name { color: #e0c69b !important; }
+html[data-theme="light"] .intro-brand .host-kicker { color: #0f354b !important; }
+html[data-theme="light"] .intro-brand .host-kicker .host-name { color: #111 !important; }
 
 /* Light mode: NFSU logos sit on the page with a transparent background, no navy box. */
 html[data-theme="light"] .nav-institute,
