@@ -591,3 +591,28 @@ html[data-theme="light"] .contact-support-line a { color: #6e2c1b; }
 
 /* About card tagline uses the same heading face as "Think. Collaborate." */
 .about .dispatch .dispatch-small { font-family: var(--display) !important; font-style: normal !important; font-weight: 600 !important; }
+
+/* Navbar NFSU logo: one rule replaces the many conflicting sizes, so it always fits inside the bar.
+   Width follows the logo's own 1080×434 shape from the height. */
+.site-header .nav-institute { display: block; flex: 0 0 auto; height: 46px; width: auto; aspect-ratio: 1080 / 434; max-width: none; margin-left: 0; object-fit: contain; }
+@media (min-width: 1001px) and (max-width: 1200px) {
+  .site-header nav { gap: 10px; min-width: 0; }
+  .site-header nav > a, .site-header nav summary { font-size: .9375rem; }
+  .site-header .nav-institute { height: 40px; }
+}
+@media (max-width: 1000px) { .site-header .nav-institute { height: 42px; margin-left: auto; } }
+@media (max-width: 700px)  { .site-header .nav-institute { height: 36px; } }
+@media (max-width: 374px)  { .site-header .nav-institute { display: block; height: 30px; } }
+
+/* Larger NFSU emblem beside "Organized by". */
+.host-lockup img.host-emblem { width: 70px; height: auto; flex-shrink: 0; }
+.host-lockup { align-items: center; }
+
+/* Hero host line: white name on dark, navy name + "PRESENTS" on light. */
+html:not([data-theme="light"]) .intro-brand .host-kicker .host-name { color: #fff !important; }
+html[data-theme="light"] .intro-brand .host-kicker,
+html[data-theme="light"] .intro-brand .host-kicker .host-name { color: #0f354b !important; }
+
+/* Light mode: NFSU logos sit on the page with a transparent background, no navy box. */
+html[data-theme="light"] .nav-institute,
+html[data-theme="light"] .host-lockup img { background: transparent !important; border: 0 !important; padding: 0 !important; border-radius: 0 !important; }
